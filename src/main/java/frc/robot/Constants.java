@@ -20,8 +20,49 @@ public final class Constants {
     public static final double kWheelDiameterMeters = 0.1016; //diametro da roda
     public static final double kDriveGearRatio = 6.75; //quantas rotaçoes pra completar uma volta
     public static final double kTurnGearRatio = 150.0 / 7.0; //rotaçoes de giro
+    public static final double kMaxSpeed = 3; //metros por segundo 
     public static final double kPTurn = 0;
     public static final double kITurn = 0;
     public static final double kDTurn = 0;
+    public static final int kGyroID = 10; //pigeon2 ID
+    public static final double kDeadband = 0.05;
+    public static final double kMaxAcceleration = 0; //limita a aceleração maxima pra se movimentar mais suave
   }
+    
+    public static class FrontLeft {
+      public static final int kFLDriveMotorID = 0;
+      public static final int kFLTurnMotorID = 1;
+      public static final boolean kFLDriveMotorInverted = false;
+      public static final boolean kFLTurnMotorInverted = false;
+      public static final int kFLAbsoluteEncoderID = 3;
+      public static final double kFLAbsoluteEncoderOffset = 312.3333;
+      public static final boolean kFLAbsoluteEncoderInverted = false;
+    }
+    public static class FrontRight {
+      public static final int kFRDriveMotorID = 4;
+      public static final int kFRTurnMotorID = 5;
+      public static final boolean kFRDriveMotorInverted = false;
+      public static final boolean kFRTurnMotorInverted = false;
+      public static final int kFRAbsoluteEncoderID = 6;
+      public static final double kFRAbsoluteEncoderOffset = 312.3333;
+      public static final boolean kFRAbsoluteEncoderInverted = false;
+    }
+    public static class BackLeft {
+      public static final int kBLDriveMotorID = 7;
+      public static final int kBLTurnMotorID = 8;
+      public static final boolean kBLDriveMotorInverted = false;
+      public static final boolean kBLTurnMotorInverted = false;
+      public static final int kBLAbsoluteEncoderID = 9;
+      public static final double kBLAbsoluteEncoderOffset = 312.3333;
+      public static final boolean kBLAbsoluteEncoderInverted = false;
+    }
+    public static class BackRight {
+      public static final int kBRDriveMotorID = 7;
+      public static final int kBRTurnMotorID = 8;
+      public static final boolean kBRDriveMotorInverted = false;
+      public static final boolean kBRTurnMotorInverted = false;
+      public static final int kBRAsoluteEncoderID = 9;
+      public static final double kBRAbsoluteEncoderOffset = 312.3333;
+      public static final boolean kBRAbsoluteEncoderInverted = false;
+    }
 }
