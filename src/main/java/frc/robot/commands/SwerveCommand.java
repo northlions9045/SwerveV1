@@ -40,8 +40,8 @@ public class SwerveCommand extends Command{
     double turnSpeed = turnSpdFunction.get();
     
     xSpeed = Math.abs(xSpeed) > SwerveConstants.kDeadband ? xSpeed : 0.0;
-    ySpeed = Math.abs(xSpeed) > SwerveConstants.kDeadband ? ySpeed : 0.0;
-    turnSpeed = Math.abs(xSpeed) > SwerveConstants.kDeadband ? turnSpeed : 0.0;
+    ySpeed = Math.abs(ySpeed) > SwerveConstants.kDeadband ? ySpeed : 0.0;
+    turnSpeed = Math.abs(turnSpeed) > SwerveConstants.kDeadband ? turnSpeed : 0.0;
 
     xSpeed = xLimiter.calculate(xSpeed);
   }
