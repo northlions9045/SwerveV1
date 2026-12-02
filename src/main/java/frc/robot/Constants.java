@@ -15,6 +15,14 @@ package frc.robot;
 public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
+
+    public static final int kDriverYAxis = 1;
+    public static final int kDriverXAxis = 0;
+    public static final int kDriverRotAxis = 4;
+    public static final int kDriverFieldOrientedButtonIdx = 1;
+
+    public static final double kDeadband = 0.05;
+    
   }
   public static class SwerveConstants {
     public static final double kWheelDiameterMeters = 0.1016; //diametro da roda
