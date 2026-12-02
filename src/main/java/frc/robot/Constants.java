@@ -16,4 +16,12 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+  public static class SwerveConstants {
+    public static final double kWheelDiameterMeters = 0.1016; //diametro da roda
+    public static final double kDriveGearRatio = 6.75; //quantas rotaçoes pra completar uma volta
+    public static final double kTurnGearRatio = 150.0 / 7.0; //rotaçoes de giro
+    public static final double kPTurn = 0;
+    public static final double kITurn = 0;
+    public static final double kDTurn = 0;
+  }
 }
