@@ -3,9 +3,11 @@ package frc.robot.commands;
 import java.util.function.Supplier;
 
 import edu.wpi.first.math.filter.SlewRateLimiter;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.subsystems.SwerveSubsystem;
+import edu.wpi.first.math.kinematics.SwerveModuleState;
 
 public class SwerveCommand extends Command{
     private final SwerveSubsystem swerve;
@@ -15,7 +17,7 @@ public class SwerveCommand extends Command{
 
     public SwerveCommand(SwerveSubsystem swerve, 
     Supplier<Double> xSpdFunction,
-    Supplier <Double> ySpdFunction,
+    Supplier<Double> ySpdFunction,
     Supplier<Double> turnSpdFunction,
     Supplier<Boolean> fieldOrientedFunction) {
         this.swerve = swerve;
@@ -41,13 +43,28 @@ public class SwerveCommand extends Command{
     
     xSpeed = Math.abs(xSpeed) > SwerveConstants.kDeadband ? xSpeed : 0.0;
     ySpeed = Math.abs(ySpeed) > SwerveConstants.kDeadband ? ySpeed : 0.0;
-    turnSpeed = Math.abs(turnSpeed) > SwerveConstants.kDeadband ? turnSpeed : 0.0;
+    turnSpeed = Math.abs(turnSpeed) > SwerveConstants.kDeadband ? turnSpeed : 0.0
+    * SwerveConstants.kMaxAngularSpeed;
+
+    ChassisSpeeds chassisSpeeds;
+    if (fieldOrientedFunction.get()) {
+        chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(
+             xSpeed, ySpeed, turnSpeed, swerve.getRotation2d());
+    } else {
+        chassisSpeeds = new ChassisSpeeds(xSpeed, ySpeed, turnSpeed);
+    }
 
     xSpeed = xLimiter.calculate(xSpeed);
+
+    SwerveModuleState[] moduleStates =  SwerveConstants.kDriveKinematics.toSwerveModuleStates(chassisSpeeds);
+
+    swerve.setModuleStates(moduleStates);
   }
 
   @Override
-  public void end(boolean interrupted) {}
+  public void end(boolean interrupted) {
+    swerve.stopModules();
+  }
 
   @Override
   public boolean isFinished() {

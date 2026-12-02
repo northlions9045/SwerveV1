@@ -4,6 +4,10 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
+import edu.wpi.first.math.util.Units;
+
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
  * constants. This class should not be used for any other purpose. All constants should be declared
@@ -27,6 +31,15 @@ public final class Constants {
     public static final int kGyroID = 10; //pigeon2 ID
     public static final double kDeadband = 0.05;
     public static final double kMaxAcceleration = 0; //limita a aceleração maxima pra se movimentar mais suave
+    public static final double kMaxAngularSpeed = 0; // radianos
+
+    public static final double kTrackWidth = Units.inchesToMeters(24); //distancia entre a roda direita e esquerda
+    public static final double kWheelBase = Units.inchesToMeters(24); //distancia entre a roda da frente e de tras 
+    public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
+      new Translation2d(kWheelBase / 2, -kTrackWidth / 2), 
+      new Translation2d(kWheelBase / 2, kTrackWidth / 2),
+      new Translation2d(-kWheelBase / 2, -kTrackWidth / 2),
+      new Translation2d(-kWheelBase / 2, kTrackWidth / 2)); 
   }
     
     public static class FrontLeft {
