@@ -33,13 +33,11 @@ public final class Constants {
     public static final double kWheelDiameterMeters = 0.1016; //diametro da roda
     public static final double kDriveGearRatio = 6.75; //quantas rotaçoes pra completar uma volta
     public static final double kTurnGearRatio = 150.0 / 7.0; //rotaçoes de giro
-<<<<<<< HEAD
-    public static final double kMaxSpeed = 3; //metros por segundo 
-    public static final double kPTurn = 1;
-=======
+
+
     public static final double kMaxSpeed = 1.5; //metros por segundo 
     public static final double kPTurn = 0.7;
->>>>>>> 4ad35388f8a4d366cf948052924027de3e1bd439
+
     public static final double kITurn = 0;
     public static final double kDTurn = 0.001;
     public static final int kGyroID = 0; //pigeon2 ID
