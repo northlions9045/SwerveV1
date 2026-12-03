@@ -47,6 +47,7 @@ public class SwerveCommand extends Command{
     * SwerveConstants.kMaxAngularSpeed;
 
     ChassisSpeeds chassisSpeeds;
+    
     if (fieldOrientedFunction.get()) {
         chassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(
              xSpeed, ySpeed, turnSpeed, swerve.getRotation2d());
