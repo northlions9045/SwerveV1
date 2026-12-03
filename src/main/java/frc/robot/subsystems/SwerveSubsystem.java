@@ -97,10 +97,10 @@ public class SwerveSubsystem extends SubsystemBase {
     public void periodic() {
         robotHeadingEntry.setDouble(getAngle()); // enviando informações pro shuffleboard
 
-        frontLeftEncoderEntry.setDouble(frontLeft.getAbsoluteEncoderRad()); 
-        frontRightEncoderEntry.setDouble(frontRight.getAbsoluteEncoderRad());
-        backLeftEncoderEntry.setDouble(backLeft.getAbsoluteEncoderRad());
-        backRightEncoderEntry.setDouble(backRight.getAbsoluteEncoderRad());
+        frontLeftEncoderEntry.setDouble(frontLeft.getRawAbsoluteEncoderDeg()); 
+        frontRightEncoderEntry.setDouble(frontRight.getRawAbsoluteEncoderDeg());
+        backLeftEncoderEntry.setDouble(backLeft.getRawAbsoluteEncoderDeg());
+        backRightEncoderEntry.setDouble(backRight.getRawAbsoluteEncoderDeg());
 }
 
     public void stopModules() {
