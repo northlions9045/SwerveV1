@@ -8,7 +8,8 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.wpilibj.AnalogInput;
+import com.ctre.phoenix6.hardware.CANcoder;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.RobotController;
 import frc.robot.Constants.SwerveConstants;
 
@@ -21,7 +22,7 @@ public class SwerveModule {
 
      private final PIDController turnPIDController;
 
-     private final AnalogInput absoluteEncoder;
+     private final CANcoder absoluteEncoder;
      private final boolean absoluteEncoderInverted;
      private final double absoluteEncoderOffset;
 
@@ -32,7 +33,7 @@ public class SwerveModule {
 
           this.absoluteEncoderOffset = absoluteEncoderOffset;
           this.absoluteEncoderInverted = absoluteEncoderInverted;
-          absoluteEncoder = new AnalogInput(AbsoluteEncoderID);
+          absoluteEncoder = new CANcoder(AbsoluteEncoderID);
 
           driveMotor = new SparkMax(driveMotorID, MotorType.kBrushless);
           turnMotor = new SparkMax(turnMotorID, MotorType.kBrushless);
@@ -74,12 +75,26 @@ public class SwerveModule {
      public double getTurnVelocity() {
           return turnEncoder.getVelocity();
      }
+     public double getRawAbsoluteEncoderDeg() {
+
+     double rotations = absoluteEncoder.getAbsolutePosition().getValueAsDouble();
+     double angle = rotations * 360.0;
+     if (absoluteEncoderInverted) {
+        angle = -angle;
+    }
+
+    return MathUtil.inputModulus(angle, 0.0, 360.0);
+}
+
      public double getAbsoluteEncoderRad() {
-          double angle = absoluteEncoder.getVoltage() / RobotController.getVoltage5V();
-          angle *= Math.PI;
-          angle -= absoluteEncoderOffset;
-          return angle * (absoluteEncoderInverted ? -1 : 1);
+         double correctedDegrees = getRawAbsoluteEncoderDeg() - absoluteEncoderOffset;
+
+    correctedDegrees = MathUtil.inputModulus(correctedDegrees, -180.0, 180.0);
+
+    return Math.toRadians(correctedDegrees);
+     
      }
+
      public void resetEncoders() {
           driveEncoder.setPosition(0);
           turnEncoder.setPosition(getAbsoluteEncoderRad());
