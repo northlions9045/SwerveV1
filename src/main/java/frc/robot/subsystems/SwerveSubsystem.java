@@ -15,6 +15,7 @@ import edu.wpi.first.networktables.GenericEntry;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 
+
 public class SwerveSubsystem extends SubsystemBase {
     private final SwerveModule frontLeft = new SwerveModule(
         FrontLeft.kFLDriveMotorID,
@@ -53,6 +54,17 @@ public class SwerveSubsystem extends SubsystemBase {
     private Pigeon2 gyro = new Pigeon2(SwerveConstants.kGyroID);
     private final ShuffleboardTab robotHeadingTab = Shuffleboard.getTab("Robot Heading");
     private final GenericEntry robotHeadingEntry = robotHeadingTab.add("Robot Heading", 0).getEntry();
+    private final ShuffleboardTab encoderTab =
+    Shuffleboard.getTab("Absolute Encoders");
+
+    private final GenericEntry frontLeftEncoderEntry = // entradas para enviar ao shuffleboard
+        encoderTab.add("Front Left", 0).getEntry();
+    private final GenericEntry frontRightEncoderEntry =
+        encoderTab.add("Front Right", 0).getEntry();
+    private final GenericEntry backLeftEncoderEntry =
+        encoderTab.add("Back Left", 0).getEntry();
+    private final GenericEntry backRightEncoderEntry =
+        encoderTab.add("Back Right", 0).getEntry();
 
     public SwerveSubsystem() {
         new Thread(() -> {
@@ -81,9 +93,15 @@ public class SwerveSubsystem extends SubsystemBase {
         return gyro.getRotation2d();
     }
     @Override
+    
     public void periodic() {
-        robotHeadingEntry.setDouble(getAngle()); 
-    }
+        robotHeadingEntry.setDouble(getAngle()); // enviando informações pro shuffleboard
+
+        frontLeftEncoderEntry.setDouble(frontLeft.getAbsoluteEncoderRad()); 
+        frontRightEncoderEntry.setDouble(frontRight.getAbsoluteEncoderRad());
+        backLeftEncoderEntry.setDouble(backLeft.getAbsoluteEncoderRad());
+        backRightEncoderEntry.setDouble(backRight.getAbsoluteEncoderRad());
+}
 
     public void stopModules() {
         frontLeft.stop();
