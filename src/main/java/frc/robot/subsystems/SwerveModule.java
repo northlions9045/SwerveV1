@@ -12,6 +12,7 @@ import com.ctre.phoenix6.hardware.CANcoder;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.RobotController;
 import frc.robot.Constants.SwerveConstants;
+import edu.wpi.first.math.kinematics.SwerveModulePosition;
 
 public class SwerveModule {
      private final SparkMax driveMotor;
@@ -115,6 +116,13 @@ public class SwerveModule {
           turnMotor.set(turnPIDController.calculate(getTurnPosition(), state.angle.getRadians()));
 
      }
+
+     public SwerveModulePosition getPosition() {
+          return new SwerveModulePosition(
+               driveEncoder.getPosition(),
+               new Rotation2d(getTurnPosition())
+    );
+}
 
      public void stop() {
           driveMotor.set(0);

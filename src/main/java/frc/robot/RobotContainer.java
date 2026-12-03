@@ -29,6 +29,10 @@ import frc.robot.commands.ExampleCommand;
 import frc.robot.commands.SwerveCommand;
 import frc.robot.subsystems.SwerveSubsystem;
 
+import com.pathplanner.lib.auto.AutoBuilder;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
 public class RobotContainer {
   
   
@@ -37,12 +41,29 @@ public class RobotContainer {
 
   private final Joystick driverJoytick = new Joystick(OperatorConstants.kDriverControllerPort);
 
+  private final SendableChooser<Command> autoChooser;
+
+  
+
+
+  
+
+    
+
 
   
   
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
+
+    autoChooser = AutoBuilder.buildAutoChooser();
+  
+    SmartDashboard.putData("Auto Chooser", autoChooser);
+
+    
+
+
     swerve.setDefaultCommand(new SwerveCommand(
                 swerve,
                 () -> -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis),
@@ -53,6 +74,8 @@ public class RobotContainer {
     
     configureButtonBindings();
   }
+
+  
 
   
   private void configureButtonBindings() {

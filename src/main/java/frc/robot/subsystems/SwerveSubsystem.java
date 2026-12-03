@@ -15,8 +15,22 @@ import edu.wpi.first.networktables.GenericEntry;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.config.PIDConstants;
+import com.pathplanner.lib.config.RobotConfig;
+import com.pathplanner.lib.controllers.PPHolonomicDriveController;
+
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
+import edu.wpi.first.math.kinematics.SwerveModulePosition;
+import edu.wpi.first.wpilibj.DriverStation;
+
 
 public class SwerveSubsystem extends SubsystemBase {
+
+    
+
     private final SwerveModule frontLeft = new SwerveModule(
         FrontLeft.kFLDriveMotorID,
         FrontLeft.kFLTurnMotorID,
@@ -52,10 +66,14 @@ public class SwerveSubsystem extends SubsystemBase {
         BackRight.kBRAbsoluteEncoderInverted);
 
     private Pigeon2 gyro = new Pigeon2(SwerveConstants.kGyroID);
+    private final SwerveDriveOdometry odometry;
+    
     private final ShuffleboardTab robotHeadingTab = Shuffleboard.getTab("Robot Heading");
     private final GenericEntry robotHeadingEntry = robotHeadingTab.add("Robot Heading", 0).getEntry();
     private final ShuffleboardTab encoderTab =
     Shuffleboard.getTab("Absolute Encoders");
+    
+    
 
     private final GenericEntry frontLeftEncoderEntry = // entradas para enviar ao shuffleboard
         encoderTab.add("Front Left", 0).getEntry();
@@ -67,6 +85,16 @@ public class SwerveSubsystem extends SubsystemBase {
         encoderTab.add("Back Right", 0).getEntry();
 
     public SwerveSubsystem() {
+        odometry = new SwerveDriveOdometry(
+            SwerveConstants.kDriveKinematics,
+            getRotation2d(),
+            getModulePositions()
+            );
+
+            configurePathPlanner();
+        
+
+        
         new Thread(() -> {
         
         try {
@@ -76,6 +104,42 @@ public class SwerveSubsystem extends SubsystemBase {
         }
     }).start();
     }
+
+    private SwerveModulePosition[] getModulePositions() {
+        return new SwerveModulePosition[] {
+            frontLeft.getPosition(),
+            frontRight.getPosition(),
+            backLeft.getPosition(),
+            backRight.getPosition()
+        };
+    }
+
+    private void configurePathPlanner() {
+    // configuração do AutoBuilder
+
+        try {
+            RobotConfig config = RobotConfig.fromGUISettings();
+
+            AutoBuilder.configure(
+                this::getPose,
+                this::resetPose,
+                this::getRobotRelativeSpeeds,
+                (speeds, feedforwards) -> driveRobotRelative(speeds),
+                new PPHolonomicDriveController(
+                    new PIDConstants(5.0, 0.0, 0.0), // PID de deslocamento
+                    new PIDConstants(5.0, 0.0, 0.0)  // PID de rotação
+                ),
+                config,
+                () -> DriverStation.getAlliance()
+                    .map(alliance -> alliance == DriverStation.Alliance.Red)
+                    .orElse(false),
+                this
+            );
+        } catch (Exception e) {
+            throw new RuntimeException("Não foi possível carregar o RobotConfig do PathPlanner", e);
+        }
+    }
+    
     
     public void zeroHeading() {
         gyro.reset();
@@ -97,6 +161,8 @@ public class SwerveSubsystem extends SubsystemBase {
     public void periodic() {
         robotHeadingEntry.setDouble(getAngle()); // enviando informações pro shuffleboard
 
+        odometry.update(getRotation2d(), getModulePositions());
+
         frontLeftEncoderEntry.setDouble(frontLeft.getRawAbsoluteEncoderDeg()); 
         frontRightEncoderEntry.setDouble(frontRight.getRawAbsoluteEncoderDeg());
         backLeftEncoderEntry.setDouble(backLeft.getRawAbsoluteEncoderDeg());
@@ -116,6 +182,34 @@ public class SwerveSubsystem extends SubsystemBase {
         frontRight.setDesiredState(desiredStates[1]);
         backLeft.setDesiredState(desiredStates[2]);
         backRight.setDesiredState(desiredStates[3]);
+    }
+
+    private SwerveModuleState[] getModuleStates() {
+        return new SwerveModuleState[] {
+            frontLeft.getState(),
+            frontRight.getState(),
+            backLeft.getState(),
+            backRight.getState()
+        };
+    }
+
+    public Pose2d getPose() {
+        return odometry.getPoseMeters();
+    }
+
+    public void resetPose(Pose2d pose) {
+        odometry.resetPosition(getRotation2d(), getModulePositions(), pose);
+    }
+
+    public ChassisSpeeds getRobotRelativeSpeeds() {
+        return SwerveConstants.kDriveKinematics.toChassisSpeeds(getModuleStates());
+    }
+
+    public void driveRobotRelative(ChassisSpeeds speeds) {
+        SwerveModuleState[] states =
+            SwerveConstants.kDriveKinematics.toSwerveModuleStates(speeds);
+
+        setModuleStates(states);
     }
 
 }
