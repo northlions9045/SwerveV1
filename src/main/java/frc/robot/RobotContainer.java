@@ -24,8 +24,6 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.Constants.OperatorConstants;
-import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
 import frc.robot.commands.SwerveCommand;
 import frc.robot.subsystems.SwerveSubsystem;
 
@@ -67,9 +65,9 @@ public class RobotContainer {
     swerve.setDefaultCommand(new SwerveCommand(
                 swerve,
                 () -> -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis),
-                () -> driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis),
-                () -> driverJoytick.getRawAxis(OperatorConstants.kDriverRotAxis),
-                () -> driverJoytick.getRawButton(OperatorConstants.kDriverFieldOrientedButtonIdx)));
+                () -> -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis),
+                () -> -driverJoytick.getRawAxis(OperatorConstants.kDriverRotAxis),
+                () -> OperatorConstants.fielRelative));
     
     
     configureButtonBindings();
