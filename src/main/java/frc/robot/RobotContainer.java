@@ -26,6 +26,7 @@ import frc.robot.Constants.SwerveConstants;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.SwerveCommand;
 import frc.robot.subsystems.SwerveSubsystem;
+import frc.robot.simulation.SwerveSimulation;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -35,7 +36,7 @@ public class RobotContainer {
   
   
 
-  private final SwerveSubsystem swerve = new SwerveSubsystem();
+  private final SwerveSubsystem swerve;
 
   private final Joystick driverJoytick = new Joystick(OperatorConstants.kDriverControllerPort);
 
@@ -53,7 +54,9 @@ public class RobotContainer {
   
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
-  public RobotContainer() {
+  public RobotContainer(SwerveSimulation swerveSimulation) {
+
+    swerve = new SwerveSubsystem(swerveSimulation);
 
     autoChooser = AutoBuilder.buildAutoChooser();
   

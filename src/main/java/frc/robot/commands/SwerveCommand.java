@@ -27,7 +27,7 @@ public class SwerveCommand extends Command{
         this.fieldOrientedFunction = fieldOrientedFunction;
         this.xLimiter = new SlewRateLimiter(SwerveConstants.kMaxAcceleration);
         this.yLimiter = new SlewRateLimiter(SwerveConstants.kMaxAcceleration);
-        this.turnLimiter = new SlewRateLimiter(SwerveConstants.kMaxAcceleration);
+    this.turnLimiter = new SlewRateLimiter(SwerveConstants.kMaxAngularAcceleration);
         addRequirements(swerve);
         
     }
@@ -43,8 +43,11 @@ public class SwerveCommand extends Command{
     
     xSpeed = Math.abs(xSpeed) > SwerveConstants.kDeadband ? xSpeed : 0.0;
     ySpeed = Math.abs(ySpeed) > SwerveConstants.kDeadband ? ySpeed : 0.0;
-    turnSpeed = Math.abs(turnSpeed) > SwerveConstants.kDeadband ? turnSpeed : 0.0
-    * SwerveConstants.kMaxAngularSpeed;
+    turnSpeed = Math.abs(turnSpeed) > SwerveConstants.kDeadband ? turnSpeed : 0.0;
+
+    xSpeed = xLimiter.calculate(xSpeed) * SwerveConstants.kMaxSpeed;
+    ySpeed = yLimiter.calculate(ySpeed) * SwerveConstants.kMaxSpeed;
+    turnSpeed = turnLimiter.calculate(turnSpeed) * SwerveConstants.kMaxAngularSpeed;
 
     ChassisSpeeds chassisSpeeds;
     
@@ -54,8 +57,6 @@ public class SwerveCommand extends Command{
     } else {
         chassisSpeeds = new ChassisSpeeds(xSpeed, ySpeed, turnSpeed);
     }
-
-    xSpeed = xLimiter.calculate(xSpeed);
 
     SwerveModuleState[] moduleStates =  SwerveConstants.kDriveKinematics.toSwerveModuleStates(chassisSpeeds);
 

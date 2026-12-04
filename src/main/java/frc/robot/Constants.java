@@ -42,8 +42,9 @@ public final class Constants {
     public static final double kDTurn = 0.001;
     public static final int kGyroID = 0; //pigeon2 ID
     public static final double kDeadband = 0.1;
-    public static final double kMaxAcceleration = 0; //limita a aceleração maxima pra se movimentar mais suave
-    public static final double kMaxAngularSpeed = 0; // radianos
+    public static final double kMaxAcceleration = 3.0; // m/s²; valor inicial para o limitador do joystick
+    public static final double kMaxAngularAcceleration = 6.0; // rad/s²; valor inicial
+    public static final double kMaxAngularSpeed = 3.0; // rad/s; valor inicial
 
     public static final double kTrackWidth = Units.inchesToMeters(24); //distancia entre a roda direita e esquerda
     public static final double kWheelBase = Units.inchesToMeters(24); //distancia entre a roda da frente e de tras 
@@ -86,7 +87,7 @@ public final class Constants {
       public static final int kBRTurnMotorID = 11;
       public static final boolean kBRDriveMotorInverted = true;
       public static final boolean kBRTurnMotorInverted = true;
-      public static final int kBRAsoluteEncoderID = 12;
+      public static final int kBRAbsoluteEncoderID = 12;
       public static final double kBRAbsoluteEncoderOffset = 32.431640625; //graus 
       public static final boolean kBRAbsoluteEncoderInverted = false;
     }
