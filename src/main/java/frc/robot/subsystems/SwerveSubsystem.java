@@ -26,6 +26,9 @@ import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.wpilibj.DriverStation;
 
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
 
 public class SwerveSubsystem extends SubsystemBase {
 
@@ -67,6 +70,7 @@ public class SwerveSubsystem extends SubsystemBase {
 
     private Pigeon2 gyro = new Pigeon2(SwerveConstants.kGyroID);
     private final SwerveDriveOdometry odometry;
+    private final Field2d field = new Field2d();
     
     private final ShuffleboardTab robotHeadingTab = Shuffleboard.getTab("Robot Heading");
     private final GenericEntry robotHeadingEntry = robotHeadingTab.add("Robot Heading", 0).getEntry();
@@ -85,6 +89,9 @@ public class SwerveSubsystem extends SubsystemBase {
         encoderTab.add("Back Right", 0).getEntry();
 
     public SwerveSubsystem() {
+
+        SmartDashboard.putData("Field", field);
+
         odometry = new SwerveDriveOdometry(
             SwerveConstants.kDriveKinematics,
             getRotation2d(),
@@ -159,6 +166,8 @@ public class SwerveSubsystem extends SubsystemBase {
     @Override
     
     public void periodic() {
+        field.setRobotPose(getPose());
+
         robotHeadingEntry.setDouble(getAngle()); // enviando informações pro shuffleboard
 
         odometry.update(getRotation2d(), getModulePositions());
