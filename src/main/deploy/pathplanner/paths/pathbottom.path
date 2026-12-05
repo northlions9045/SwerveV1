@@ -1,0 +1,70 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.7631954350927246,
+        "y": 0.25106990014265285
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.2624821683309557,
+        "y": 0.31383737517831706
+      },
+      "isLocked": false,
+      "linkedName": "4BR"
+    },
+    {
+      "anchor": {
+        "x": 1.9999999999999991,
+        "y": 1.7403708987161195
+      },
+      "prevControl": {
+        "x": 2.025262383275059,
+        "y": -0.019575136113173297
+      },
+      "nextControl": {
+        "x": 1.9828815977175467,
+        "y": 2.9329529243937227
+      },
+      "isLocked": false,
+      "linkedName": "4Meio"
+    },
+    {
+      "anchor": {
+        "x": 0.21968616262482138,
+        "y": 0.25106990014265285
+      },
+      "prevControl": {
+        "x": 0.014265335235377569,
+        "y": 1.6433666191155494
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "4BL"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 2000.0,
+    "maxAngularVelocity": 400.0,
+    "maxAngularAcceleration": 160.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 2.5261169116195554
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 92.20259816176578
+  },
+  "useDefaultConstraints": true
+}
