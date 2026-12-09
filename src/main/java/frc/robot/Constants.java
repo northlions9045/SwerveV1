@@ -39,7 +39,7 @@ public final class Constants {
     public static final double kPTurn = 0.7;
 
     public static final double kITurn = 0;
-    public static final double kDTurn = 0.001;
+    public static final double kDTurn = 0;
     public static final int kGyroID = 0; //pigeon2 ID
     public static final double kDeadband = 0.1;
     public static final double kMaxAcceleration = 3.0; // m/s²; valor inicial para o limitador do joystick

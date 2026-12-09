@@ -37,14 +37,19 @@
       },
       "prevControl": {
         "x": 0.27674750356892475,
-        "y": 1.717546362336337
+        "y": 1.7175463623363367
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "4TL"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.5095948827291692,
+      "rotationDegrees": 90.0
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
