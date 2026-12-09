@@ -129,8 +129,8 @@ public class SwerveSubsystem extends SubsystemBase {
                     this::getRobotRelativeSpeeds,
                     (speeds, feedforwards) -> driveRobotRelative(speeds),
                     new PPHolonomicDriveController(
-                            new PIDConstants(5.0, 0.0, 0.0),
-                            new PIDConstants(5.0, 0.0, 0.0)),
+                            new PIDConstants(4.0, 0.0, 0.01),
+                            new PIDConstants(4.0, 0.0, 0.01)),
                     config,
                     () -> DriverStation.getAlliance()
                             .map(alliance -> alliance == DriverStation.Alliance.Red)
