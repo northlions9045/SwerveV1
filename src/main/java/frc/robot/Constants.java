@@ -24,7 +24,7 @@ public final class Constants {
     public static final int kDriverXAxis = 0;
     public static final int kDriverRotAxis = 4;
     public static final int kDriverFieldOrientedButtonIdx = 1;
-    public static final boolean fielRelative = false;
+    public static final boolean fielRelative = true;
 
     public static final double kDeadband = 0.05;
     
@@ -36,15 +36,15 @@ public final class Constants {
 
 
     public static final double kMaxSpeed = 1.5; //metros por segundo 
-    public static final double kPTurn = 0.7;
+    public static final double kPTurn = 0.5;
 
     public static final double kITurn = 0;
-    public static final double kDTurn = 0;
+    public static final double kDTurn = 0.01;
     public static final int kGyroID = 0; //pigeon2 ID
     public static final double kDeadband = 0.1;
-    public static final double kMaxAcceleration = 3.0; // m/s²; valor inicial para o limitador do joystick
-    public static final double kMaxAngularAcceleration = 6.0; // rad/s²; valor inicial
-    public static final double kMaxAngularSpeed = 3.0; // rad/s; valor inicial
+    public static final double kMaxAcceleration = 1.0; // m/s²; valor inicial para o limitador do joystick
+    public static final double kMaxAngularAcceleration = 3; // rad/s²; valor inicial
+    public static final double kMaxAngularSpeed = 1.0; // rad/s; valor inicial
 
     public static final double kTrackWidth = Units.inchesToMeters(24); //distancia entre a roda direita e esquerda
     public static final double kWheelBase = Units.inchesToMeters(24); //distancia entre a roda da frente e de tras 
