@@ -8,8 +8,13 @@
       },
       "prevControl": null,
       "nextControl": {
+<<<<<<< HEAD
         "x": 1.904179743223965,
         "y": 2.3076890156918695
+=======
+        "x": 1.7146932952924407,
+        "y": 3.7032810271041368
+>>>>>>> 888ff0084580fef10145226114c6addee080143d
       },
       "isLocked": false,
       "linkedName": "4TR"
@@ -36,8 +41,13 @@
         "y": 0.6515406562054205
       },
       "prevControl": {
+<<<<<<< HEAD
         "x": 2.4734807417974314,
         "y": 1.9195292439372325
+=======
+        "x": 3.728958630527816,
+        "y": 1.7689015691868746
+>>>>>>> 888ff0084580fef10145226114c6addee080143d
       },
       "nextControl": null,
       "isLocked": false,
@@ -49,7 +59,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 1.5,
     "maxAcceleration": 2000.0,
     "maxAngularVelocity": 400.0,
     "maxAngularAcceleration": 160.0,

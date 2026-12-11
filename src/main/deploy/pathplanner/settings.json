@@ -4,7 +4,7 @@
   "holonomicMode": true,
   "pathFolders": [],
   "autoFolders": [],
-  "defaultMaxVel": 3.0,
+  "defaultMaxVel": 1.5,
   "defaultMaxAccel": 2000.0,
   "defaultMaxAngVel": 400.0,
   "defaultMaxAngAccel": 160.0,
