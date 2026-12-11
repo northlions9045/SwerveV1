@@ -22,9 +22,9 @@ public final class Constants {
 
     public static final int kDriverYAxis = 1;
     public static final int kDriverXAxis = 0;
-    public static final int kDriverRotAxis = 2;
+    public static final int kDriverRotAxis = 4;
     public static final int kDriverFieldOrientedButtonIdx = 1;
-    public static final boolean fielRelative = true;
+    public static final boolean fielRelative = false;
 
     public static final double kDeadband = 0.05;
     
@@ -61,7 +61,7 @@ public final class Constants {
       public static final boolean kFLDriveMotorInverted = false;
       public static final boolean kFLTurnMotorInverted = true;
       public static final int kFLAbsoluteEncoderID = 3;
-      public static final double kFLAbsoluteEncoderOffset = 38.583984375; //graus
+      public static final double kFLAbsoluteEncoderOffset = 37.08984375; //graus
       public static final boolean kFLAbsoluteEncoderInverted = false;
     }
     public static class FrontRight {
@@ -70,7 +70,7 @@ public final class Constants {
       public static final boolean kFRDriveMotorInverted = true;
       public static final boolean kFRTurnMotorInverted = true;
       public static final int kFRAbsoluteEncoderID = 6;
-      public static final double kFRAbsoluteEncoderOffset = 200.21484375; //graus
+      public static final double kFRAbsoluteEncoderOffset = 198.6328125; //graus
       public static final boolean kFRAbsoluteEncoderInverted = false;
     }
     public static class BackLeft {
@@ -79,7 +79,7 @@ public final class Constants {
       public static final boolean kBLDriveMotorInverted = false;
       public static final boolean kBLTurnMotorInverted = true;
       public static final int kBLAbsoluteEncoderID = 9;
-      public static final double kBLAbsoluteEncoderOffset = 119.970703125; //graus
+      public static final double kBLAbsoluteEncoderOffset = 124.013671875; //graus
       public static final boolean kBLAbsoluteEncoderInverted = false;
     }
     public static class BackRight {
@@ -88,7 +88,7 @@ public final class Constants {
       public static final boolean kBRDriveMotorInverted = true;
       public static final boolean kBRTurnMotorInverted = true;
       public static final int kBRAbsoluteEncoderID = 12;
-      public static final double kBRAbsoluteEncoderOffset = 32.431640625; //graus 
+      public static final double kBRAbsoluteEncoderOffset = 32.607421875; //graus 
       public static final boolean kBRAbsoluteEncoderInverted = false;
     }
 }
