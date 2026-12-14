@@ -5,11 +5,11 @@ import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
+import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
-import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -20,6 +20,7 @@ import edu.wpi.first.networktables.GenericEntry;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Limelight.LimelightHelpers;
 
 import frc.robot.Constants.BackLeft;
 import frc.robot.Constants.BackRight;
@@ -28,7 +29,6 @@ import frc.robot.Constants.FrontRight;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.simulation.SwerveSimulation;
 
-/** Swerve subsystem shared by the real robot and the Maple-Sim desktop simulation. */
 public class SwerveSubsystem extends SubsystemBase {
     private final SwerveModule frontLeft;
     private final SwerveModule frontRight;
@@ -36,7 +36,7 @@ public class SwerveSubsystem extends SubsystemBase {
     private final SwerveModule backRight;
     private final SwerveGyroIO gyro;
 
-    private final SwerveDriveOdometry odometry;
+    private final SwerveDrivePoseEstimator poseEstimator;
     private final Field2d field = new Field2d();
     private final ShuffleboardTab robotHeadingTab = Shuffleboard.getTab("Robot Heading");
     private final GenericEntry robotHeadingEntry = robotHeadingTab.add("Robot Heading", 0).getEntry();
@@ -89,10 +89,10 @@ public class SwerveSubsystem extends SubsystemBase {
         }
 
         SmartDashboard.putData("Field", field);
-        odometry = new SwerveDriveOdometry(
-                SwerveConstants.kDriveKinematics, getRotation2d(), getModulePositions());
+        poseEstimator = new SwerveDrivePoseEstimator(
+                SwerveConstants.kDriveKinematics, getRotation2d(), getModulePositions(), new Pose2d());
         if (useSimulation) {
-            odometry.resetPosition(
+            poseEstimator.resetPosition(
                     getRotation2d(),
                     getModulePositions(),
                     simulation.getDriveSimulation().getSimulatedDriveTrainPose());
@@ -143,7 +143,7 @@ public class SwerveSubsystem extends SubsystemBase {
 
     public void zeroHeading() {
         gyro.reset();
-        odometry.resetPosition(getRotation2d(), getModulePositions(), getPose());
+        poseEstimator.resetPosition(getRotation2d(), getModulePositions(), getPose());
     }
 
     public double getAngle() {
@@ -160,13 +160,23 @@ public class SwerveSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
-        odometry.update(getRotation2d(), getModulePositions());
+        poseEstimator.update(getRotation2d(), getModulePositions());
+        LimelightHelpers.SetRobotOrientation("limelight", getAngle(), 0.0, 0.0, 0.0, 0.0, 0.0);
+        LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2("limelight");
+        if (measurement.tagCount > 0) {
+            poseEstimator.addVisionMeasurement(measurement.pose, measurement.timestampSeconds); //ao ver uma tag, envia o heading do pigeon pra lime, le a pose calculada pelo megatag e adiciona a pose ao poseestimator
+        }
         field.setRobotPose(getPose());
         robotHeadingEntry.setDouble(getAngle());
         frontLeftEncoderEntry.setDouble(frontLeft.getRawAbsoluteEncoderDeg());
         frontRightEncoderEntry.setDouble(frontRight.getRawAbsoluteEncoderDeg());
         backLeftEncoderEntry.setDouble(backLeft.getRawAbsoluteEncoderDeg());
         backRightEncoderEntry.setDouble(backRight.getRawAbsoluteEncoderDeg());
+
+        SmartDashboard.putNumber("LimeLight tag count", measurement.tagCount);
+        SmartDashboard.putNumber("LimeLight X", measurement.pose.getX());
+        SmartDashboard.putNumber("LimeLight Y", measurement.pose.getY());
+        
     }
 
     public void stopModules() {
@@ -185,11 +195,11 @@ public class SwerveSubsystem extends SubsystemBase {
     }
 
     public Pose2d getPose() {
-        return odometry.getPoseMeters();
+        return poseEstimator.getEstimatedPosition();
     }
 
     public void resetPose(Pose2d pose) {
-        odometry.resetPosition(getRotation2d(), getModulePositions(), pose);
+        poseEstimator.resetPosition(getRotation2d(), getModulePositions(), pose);
     }
 
     public ChassisSpeeds getRobotRelativeSpeeds() {
