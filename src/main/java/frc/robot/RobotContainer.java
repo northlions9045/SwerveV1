@@ -89,22 +89,29 @@ public class RobotContainer {
     new JoystickButton(driverJoytick, 2)
             .onTrue(new InstantCommand(() -> swerve.zeroHeading()));
 
+
     // Segure o botão 5 para alinhar com a AprilTag.
-    String limelightName = "limelight";
+    new Trigger(() -> driverJoytick.getRawButton(5))
+                .whileTrue(new RunCommand(() -> {
+                    double vx = -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis)
+                            * SwerveConstants.kMaxSpeed * 0.5;
+                    double vy = -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis)
+                            * SwerveConstants.kMaxSpeed * 0.5;
 
-    if (!LimelightHelpers.getTV(limelightName)) {
-        swerve.driveRobotRelative(new ChassisSpeeds());
-        return;
-    }
+                    double omega = 0.0;
+                    String limelightName = "limelight";
 
-    double tx = LimelightHelpers.getTX(limelightName);
+                    if (LimelightHelpers.getTV(limelightName)) {
+                        double tx = LimelightHelpers.getTX(limelightName);
+                        omega = Math.abs(tx) < 1.5
+                                ? 0.0
+                                : MathUtil.clamp(-0.025 * tx, -0.7, 0.7);
+                    }
 
-    double velocidadeGiro = Math.abs(tx) < 1.5
-            ? 0.0
-            : MathUtil.clamp(-0.025 * tx, -0.7, 0.7);
+                    swerve.driveRobotRelative(new ChassisSpeeds(vx, vy, omega));
+                }, swerve));
 
-    // X e Y ficam zerados; apenas o robô gira.
-    swerve.driveRobotRelative(new ChassisSpeeds(0.0, 0.0, velocidadeGiro));}
+              }
 
   
 
