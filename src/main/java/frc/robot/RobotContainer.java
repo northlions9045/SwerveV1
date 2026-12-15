@@ -91,27 +91,12 @@ public class RobotContainer {
 
 
     // Segure o botão 5 para alinhar com a AprilTag.
+// Teste temporário em RobotContainer.configureButtonBindings()
     new Trigger(() -> driverJoytick.getRawButton(5))
-                .whileTrue(new RunCommand(() -> {
-                    double vx = -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis)
-                            * SwerveConstants.kMaxSpeed * 0.5;
-                    double vy = -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis)
-                            * SwerveConstants.kMaxSpeed * 0.5;
-
-                    double omega = 0.0;
-                    String limelightName = "limelight";
-
-                    if (LimelightHelpers.getTV(limelightName)) {
-                        double tx = LimelightHelpers.getTX(limelightName);
-                        omega = Math.abs(tx) < 1.5
-                                ? 0.0
-                                : MathUtil.clamp(-0.025 * tx, -0.7, 0.7);
-                    }
-
-                    swerve.driveRobotRelative(new ChassisSpeeds(vx, vy, omega));
-                }, swerve));
-
-              }
+            .whileTrue(new RunCommand(
+                    () -> swerve.driveRobotRelative(
+                            new ChassisSpeeds(0.0, 0.0, 0.4)),
+                    swerve));}
 
   
 
