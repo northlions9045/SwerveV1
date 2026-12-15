@@ -5,6 +5,7 @@ package frc.robot;
 import java.util.List;
 
 import edu.wpi.first.wpilibj.Joystick;
+import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.math.controller.PIDController;
@@ -43,7 +44,7 @@ public class RobotContainer {
 
   private final SwerveSubsystem swerve;
 
-  private final Joystick driverJoytick = new Joystick(OperatorConstants.kDriverControllerPort);
+  private final XboxController driverJoytick = new XboxController(OperatorConstants.kDriverControllerPort);
 
   private final SendableChooser<Command> autoChooser;
   private final ShuffleboardTab AutoChooser = Shuffleboard.getTab("AutoChooser");
@@ -91,12 +92,12 @@ public class RobotContainer {
 
 
     // Segure o botão 5 para alinhar com a AprilTag.
-    new Trigger(() -> driverJoytick.getRawButton(5))
+    new Trigger(() -> driverJoytick.getLeftBumper()) 
                 .whileTrue(new RunCommand(() -> {
                     double vx = -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis)
-                            * SwerveConstants.kMaxSpeed * 0.5;
+                            * SwerveConstants.kMaxSpeed;
                     double vy = -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis)
-                            * SwerveConstants.kMaxSpeed * 0.5;
+                            * SwerveConstants.kMaxSpeed;
 
                     double omega = 0.0;
                     String limelightName = "limelight";
@@ -105,7 +106,7 @@ public class RobotContainer {
                         double tx = LimelightHelpers.getTX(limelightName);
                         omega = Math.abs(tx) < 1.5
                                 ? 0.0
-                                : MathUtil.clamp(-0.025 * tx, -0.7, 0.7);
+                                : MathUtil.clamp(-0.100 * tx, -0.7, 0.7);
                     }
 
                     swerve.driveRobotRelative(new ChassisSpeeds(vx, vy, omega));
