@@ -5,7 +5,6 @@ package frc.robot;
 import java.util.List;
 
 import edu.wpi.first.wpilibj.Joystick;
-import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.math.controller.PIDController;
@@ -44,7 +43,7 @@ public class RobotContainer {
 
   private final SwerveSubsystem swerve;
 
-  private final XboxController driverJoytick = new XboxController(OperatorConstants.kDriverControllerPort);
+  private final Joystick driverJoytick = new Joystick(OperatorConstants.kDriverControllerPort);
 
   private final SendableChooser<Command> autoChooser;
   private final ShuffleboardTab AutoChooser = Shuffleboard.getTab("AutoChooser");
@@ -92,31 +91,42 @@ public class RobotContainer {
 
 
     // Segure o botão 5 para alinhar com a AprilTag.
-    
-    new Trigger(() -> driverJoytick.getLeftBumper()) 
+    new Trigger(() -> driverJoytick.getRawButton(5))
                 .whileTrue(new RunCommand(() -> {
                     double vx = -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis)
-                            * SwerveConstants.kMaxSpeed;
+                            * SwerveConstants.kMaxSpeed * 0.5;
                     double vy = -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis)
-                            * SwerveConstants.kMaxSpeed;
+                            * SwerveConstants.kMaxSpeed * 0.5;
 
-                    double omega = 0.0;
+                    
+                    
+
+                    double omega = 0.0; //base do giro
+
                     String limelightName = "limelight";
 
                     if (LimelightHelpers.getTV(limelightName)) {
-                        double tx = LimelightHelpers.getTX(limelightName);
-                        SmartDashboard.putNumber("TX Limelight", tx);
-                        omega = Math.abs(tx) < 0.2
+                        double ty = LimelightHelpers.getTY(limelightName); //movimentação pela localização da vertical da tag
+                        double tx = LimelightHelpers.getTXNC(limelightName); // localização pela localização horizontal da tag
+
+                        double tyDesejado = 36.0; // erro de  acordo com a localização do local ideal do tx
+                        double erroTy = ty - tyDesejado;
+
+
+                        vx = Math.abs(erroTy) < 1.5 // movimentaçaõ das swerves frente, trás
                                 ? 0.0
-                                : MathUtil.clamp(-0.100 * tx, -0.7, 0.7);
+                                : MathUtil.clamp(0.05 * erroTy, -0.5, 0.5);
+
+                                
+                        omega = Math.abs(tx) < 1.5 // movimentação de giro
+                                ? 0.0
+                                : MathUtil.clamp(0.007 * tx, -0.7, 0.7);
                     }
 
                     swerve.driveRobotRelative(new ChassisSpeeds(vx, vy, omega));
                 }, swerve));
 
               }
-
-
 
   
 

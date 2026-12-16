@@ -176,7 +176,7 @@ public class SwerveSubsystem extends SubsystemBase {
         backLeftEncoderEntry.setDouble(backLeft.getRawAbsoluteEncoderDeg());
         backRightEncoderEntry.setDouble(backRight.getRawAbsoluteEncoderDeg());
 
-        double tx = LimelightHelpers.getTX("limelight");
+        double tx = LimelightHelpers.getTXNC("limelight");
         SmartDashboard.putNumber("limelight TX", tx);
         SmartDashboard.putNumber("LimeLight tag count", measurement.tagCount);
         SmartDashboard.putNumber("LimeLight X", measurement.pose.getX());
