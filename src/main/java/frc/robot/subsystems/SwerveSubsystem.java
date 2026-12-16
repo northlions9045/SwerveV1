@@ -28,6 +28,7 @@ import frc.robot.Constants.FrontLeft;
 import frc.robot.Constants.FrontRight;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.simulation.SwerveSimulation;
+import frc.robot.Limelight.LimelightHelpers;
 
 public class SwerveSubsystem extends SubsystemBase {
     private final SwerveModule frontLeft;
@@ -158,6 +159,8 @@ public class SwerveSubsystem extends SubsystemBase {
         return gyro.getRotation2d();
     }
 
+
+    
     @Override
     public void periodic() {
         poseEstimator.update(getRotation2d(), getModulePositions());
@@ -173,6 +176,8 @@ public class SwerveSubsystem extends SubsystemBase {
         backLeftEncoderEntry.setDouble(backLeft.getRawAbsoluteEncoderDeg());
         backRightEncoderEntry.setDouble(backRight.getRawAbsoluteEncoderDeg());
 
+        double tx = LimelightHelpers.getTX("limelight");
+        SmartDashboard.putNumber("limelight TX", tx);
         SmartDashboard.putNumber("LimeLight tag count", measurement.tagCount);
         SmartDashboard.putNumber("LimeLight X", measurement.pose.getX());
         SmartDashboard.putNumber("LimeLight Y", measurement.pose.getY());
