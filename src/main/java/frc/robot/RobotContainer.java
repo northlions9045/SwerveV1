@@ -109,7 +109,7 @@ public class RobotContainer {
                         double ty = LimelightHelpers.getTY(limelightName); //movimentação pela localização da vertical da tag
                         double tx = LimelightHelpers.getTXNC(limelightName); // localização pela localização horizontal da tag
 
-                        double tyDesejado = 36.0; // erro de  acordo com a localização do local ideal do tx
+                        double tyDesejado = 0.0; // erro de  acordo com a localização do local ideal do tx
                         double erroTy = ty - tyDesejado;
 
 
@@ -117,7 +117,6 @@ public class RobotContainer {
                                 ? 0.0
                                 : MathUtil.clamp(0.05 * erroTy, -0.5, 0.5);
 
-                                
                         omega = Math.abs(tx) < 1.5 // movimentação de giro
                                 ? 0.0
                                 : MathUtil.clamp(0.007 * tx, -0.7, 0.7);
