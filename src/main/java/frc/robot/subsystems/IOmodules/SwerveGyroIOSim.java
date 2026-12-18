@@ -1,6 +1,7 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.IOmodules;
 
 import edu.wpi.first.math.geometry.Rotation2d;
+
 import org.ironmaple.simulation.drivesims.GyroSimulation;
 
 public class SwerveGyroIOSim implements SwerveGyroIO {

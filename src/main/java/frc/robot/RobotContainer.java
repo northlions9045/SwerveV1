@@ -33,6 +33,8 @@ import frc.robot.commands.SwerveCommand;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.simulation.SwerveSimulation;
 import frc.robot.Limelight.LimelightHelpers;
+import frc.robot.Limelight.LimelightSubsystem;
+
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -47,6 +49,8 @@ public class RobotContainer {
 
   private final SendableChooser<Command> autoChooser;
   private final ShuffleboardTab AutoChooser = Shuffleboard.getTab("AutoChooser");
+
+  private final LimelightSubsystem limelight = new LimelightSubsystem();
 
   
 
@@ -92,57 +96,20 @@ public class RobotContainer {
 
     // Segure o botão 5 para alinhar com a AprilTag.
     new Trigger(() -> driverJoytick.getRawButton(5))
-                .whileTrue(new RunCommand(() -> {
-                    double vx = -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis)
-                            * SwerveConstants.kMaxSpeed * 0.2;
-                    double vy = 0.0;
-
-                    double omega = 0.0; //base do giro
-
-                    String limelightName = "limelight";
-
-                    if (LimelightHelpers.getTV(limelightName)) {
-                        
-                        double tx = LimelightHelpers.getTX(limelightName); // localização pela localização horizontal da tag
-
-                        omega = Math.abs(tx) < 1.5 // movimentação de giro
-                                ? 0.0
-                                : MathUtil.clamp(0.007 * tx, -0.7, 0.7);
-                    }
-
-                    swerve.driveRobotRelative(new ChassisSpeeds(vx, vy, omega));
-                }, swerve));
+        .whileTrue(new RunCommand(
+                () -> swerve.driveRobotRelative(
+                        limelight.getRotationAlignmentSpeeds()),
+                swerve))
+        .onFalse(new InstantCommand(swerve::stopModules, swerve));
 
     new Trigger(() -> driverJoytick.getRawButton(6))
-                .whileTrue(new RunCommand(() -> {
-                    double vx = 0.0;
-                    double vy = -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis)
-                            * SwerveConstants.kMaxSpeed * 0.2;
+            .whileTrue(new RunCommand(
+                    () -> swerve.driveRobotRelative(
+                            limelight.getDistanceAlignmentSpeeds(0.80)),
+                    swerve))
+            .onFalse(new InstantCommand(swerve::stopModules, swerve));
 
-                    double omega = 0.0; //base do giro
-
-                    String limelightName = "limelight";
-
-                    if (LimelightHelpers.getTV(limelightName)) {
-                        double ty = LimelightHelpers.getTY(limelightName); //movimentação pela localização da vertical da tag
-                        
-                        double tyDesejado = 6.0; // erro de  acordo com a localização do local ideal do tx
-                        double erroTy = ty - tyDesejado;
-
-
-                        vx = Math.abs(erroTy) < 2.0 // movimentaçaõ das swerves frente, trás
-                                ? 0.0
-                                : MathUtil.clamp(0.007 * erroTy, -0.5, 0.5);
-
-
-
-                        
-                    }
-
-                    swerve.driveRobotRelative(new ChassisSpeeds(vx, vy, omega));
-                }, swerve));
-
-              }
+  }
 
               
     

@@ -28,6 +28,11 @@ import frc.robot.Constants.FrontLeft;
 import frc.robot.Constants.FrontRight;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.simulation.SwerveSimulation;
+import frc.robot.subsystems.IOmodules.SwerveGyroIO;
+import frc.robot.subsystems.IOmodules.SwerveGyroIOReal;
+import frc.robot.subsystems.IOmodules.SwerveGyroIOSim;
+import frc.robot.subsystems.IOmodules.SwerveModuleIOReal;
+import frc.robot.subsystems.IOmodules.SwerveModuleIOSim;
 import frc.robot.Limelight.LimelightHelpers;
 
 public class SwerveSubsystem extends SubsystemBase {
@@ -195,7 +200,7 @@ public class SwerveSubsystem extends SubsystemBase {
     }
 
     public void setModuleStates(SwerveModuleState[] desiredStates) {
-        SwerveDriveKin ematics.desaturateWheelSpeeds(desiredStates, SwerveConstants.kMaxSpeed);
+        SwerveDriveKinematics.desaturateWheelSpeeds(desiredStates, SwerveConstants.kMaxSpeed);
         frontLeft.setDesiredState(desiredStates[0]);
         frontRight.setDesiredState(desiredStates[1]);
         backLeft.setDesiredState(desiredStates[2]);

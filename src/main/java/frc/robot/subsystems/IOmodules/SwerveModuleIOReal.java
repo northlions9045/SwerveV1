@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.IOmodules;
 
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.revrobotics.PersistMode;

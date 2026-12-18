@@ -6,6 +6,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import frc.robot.Constants.SwerveConstants;
+import frc.robot.subsystems.IOmodules.SwerveModuleIO;
 
 /** Shared swerve module control used by both real hardware and Maple-Sim. */
 public class SwerveModule {
