@@ -52,6 +52,8 @@ public class RobotContainer {
 
   private final LimelightSubsystem limelight = new LimelightSubsystem();
 
+  private static final double TY_DESEJADO_GRAUS = 0.0; // troque pelo valor medido
+
   
 
 
@@ -71,6 +73,8 @@ public class RobotContainer {
     autoChooser = AutoBuilder.buildAutoChooser();
   
     AutoChooser.add("Auto Chooser", autoChooser);
+
+    
 
     
 
@@ -101,14 +105,14 @@ public class RobotContainer {
                         limelight.getRotationAlignmentSpeeds()),
                 swerve))
         .onFalse(new InstantCommand(swerve::stopModules, swerve));
-        
+
 
     new Trigger(() -> driverJoytick.getRawButton(6))
-            .whileTrue(new RunCommand(
-                    () -> swerve.driveRobotRelative(
-                            limelight.getDistanceAlignmentSpeeds(0.80)),
-                    swerve))
-            .onFalse(new InstantCommand(swerve::stopModules, swerve));
+        .whileTrue(new RunCommand(
+                () -> swerve.driveRobotRelative(
+                        limelight.getTyAlignmentSpeeds(TY_DESEJADO_GRAUS)),
+                swerve))
+        .onFalse(new InstantCommand(swerve::stopModules, swerve));
 
   }
 

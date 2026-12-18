@@ -154,6 +154,32 @@ public class LimelightSubsystem extends SubsystemBase {
         return new ChassisSpeeds(vx, 0.0, 0.0);
     }
 
+    public ChassisSpeeds getTyAlignmentSpeeds(double tyDesejadoGraus) {
+        boolean targetVisible = table.getEntry("tv").getDouble(0.0) >= 1.0;
+
+        if (!targetVisible) {
+            return new ChassisSpeeds();
+        }
+
+        double tyDegrees = table.getEntry("ty").getDouble(0.0);
+        double erroTy = tyDegrees - tyDesejadoGraus;
+
+        // Comece devagar. O sinal pode precisar ser invertido no teste.
+        double vx = Math.abs(erroTy) < 1.0
+                ? 0.0
+                : MathUtil.clamp(
+                        -0.03 * erroTy,
+                        -0.3,
+                        0.3);
+
+        SmartDashboard.putNumber("Limelight/TY graus", tyDegrees);
+        SmartDashboard.putNumber("Limelight/TY desejado graus", tyDesejadoGraus);
+        SmartDashboard.putNumber("Limelight/Erro TY graus", erroTy);
+        SmartDashboard.putNumber("Limelight/Alinhamento TY vx mps", vx);
+
+        return new ChassisSpeeds(vx, 0.0, 0.0);
+    }
+
     private void publishTelemetry(
             boolean targetVisible,
             double[] tagPose,
