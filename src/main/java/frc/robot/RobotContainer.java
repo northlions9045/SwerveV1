@@ -94,9 +94,9 @@ public class RobotContainer {
     new Trigger(() -> driverJoytick.getRawButton(5))
                 .whileTrue(new RunCommand(() -> {
                     double vx = -driverJoytick.getRawAxis(OperatorConstants.kDriverYAxis)
-                            * SwerveConstants.kMaxSpeed * 0.5;
+                            * SwerveConstants.kMaxSpeed * 0.2;
                     double vy = -driverJoytick.getRawAxis(OperatorConstants.kDriverXAxis)
-                            * SwerveConstants.kMaxSpeed * 0.5;
+                            * SwerveConstants.kMaxSpeed * 0.2;
 
                     
                     
@@ -107,15 +107,15 @@ public class RobotContainer {
 
                     if (LimelightHelpers.getTV(limelightName)) {
                         double ty = LimelightHelpers.getTY(limelightName); //movimentação pela localização da vertical da tag
-                        double tx = LimelightHelpers.getTXNC(limelightName); // localização pela localização horizontal da tag
+                        double tx = LimelightHelpers.getTX(limelightName); // localização pela localização horizontal da tag
 
-                        double tyDesejado = 0.0; // erro de  acordo com a localização do local ideal do tx
+                        double tyDesejado = 6.0; // erro de  acordo com a localização do local ideal do tx
                         double erroTy = ty - tyDesejado;
 
 
-                        vx = Math.abs(erroTy) < 1.5 // movimentaçaõ das swerves frente, trás
+                        vx = Math.abs(erroTy) < 2.0 // movimentaçaõ das swerves frente, trás
                                 ? 0.0
-                                : MathUtil.clamp(0.05 * erroTy, -0.5, 0.5);
+                                : MathUtil.clamp(0.007 * erroTy, -0.5, 0.5);
 
                         omega = Math.abs(tx) < 1.5 // movimentação de giro
                                 ? 0.0
