@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class LimelightSubsystem extends SubsystemBase {
+    
     private final NetworkTable table;
 
     // Distância desejada: o RobotContainer passará esse valor ao método.
@@ -28,6 +29,27 @@ public class LimelightSubsystem extends SubsystemBase {
     public LimelightSubsystem() {
         // Mantém o nome da tabela que você já usa no código.
         table = NetworkTableInstance.getDefault().getTable("limelight");
+    }
+
+
+
+    @Override
+    public void periodic() {
+        boolean targetVisible = table.getEntry("tv").getDouble(0.0) >= 1.0;
+        double[] tagPose = table.getEntry("targetpose_robotspace")
+                .getDoubleArray(new double[0]);
+
+        SmartDashboard.putBoolean("Limelight/Target Visible", targetVisible);
+
+        if (targetVisible && tagPose.length >= 6) {
+            double distanciaMedida = tagPose[0];
+            double distanciaCorrigida = distanciaMedida * (165.1 / 130.0);
+
+            SmartDashboard.putNumber(
+                    "Limelight/Distancia medida m", distanciaMedida);
+            SmartDashboard.putNumber(
+                    "Limelight/Distancia corrigida m", distanciaCorrigida);
+        }
     }
 
     /**
