@@ -43,10 +43,14 @@ public class SwerveModuleIOReal implements SwerveModuleIO {
         driveConfig.encoder.positionConversionFactor(drivePositionFactor)
                 .velocityConversionFactor(drivePositionFactor / 60.0);
 
+        driveConfig.openLoopRampRate(SwerveConstants.kOpenLoopRampRateDrive);
+
         SparkMaxConfig turnConfig = new SparkMaxConfig();
         turnConfig.inverted(turnMotorInverted);
         turnConfig.encoder.positionConversionFactor(turnPositionFactor)
                 .velocityConversionFactor(turnPositionFactor / 60.0);
+
+        turnConfig.openLoopRampRate(SwerveConstants.kOpenLoopRampRateTurn);
 
         driveMotor.configure(driveConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         turnMotor.configure(turnConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);

@@ -35,9 +35,11 @@ public final class Constants {
     public static final double kTurnGearRatio = 150.0 / 7.0; //rotaçoes de giro
 
 
-    public static final double kMaxSpeed = 1; //metros por segundo 
+    public static final double kMaxSpeed = 1; //metros por segundo
+    public static final double kOpenLoopRampRateTurn = 0.35; //quanto tempo o motor leva pra chegar a velocidade maxima, em segundos
+    public static final double kOpenLoopRampRateDrive = 0;
+    
     public static final double kPTurn = 0.5;
-
     public static final double kITurn = 0;
     public static final double kDTurn = 0.01;
     public static final int kGyroID = 0; //pigeon2 ID
