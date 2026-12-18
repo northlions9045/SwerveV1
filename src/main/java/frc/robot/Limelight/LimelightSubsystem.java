@@ -9,7 +9,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class LimelightSubsystem extends SubsystemBase {
-    
+
     private final NetworkTable table;
 
     // Distância desejada: o RobotContainer passará esse valor ao método.
@@ -43,12 +43,11 @@ public class LimelightSubsystem extends SubsystemBase {
 
         if (targetVisible && tagPose.length >= 6) {
             double distanciaMedida = tagPose[0];
-            double distanciaCorrigida = distanciaMedida * (165.1 / 130.0);
+            ;
 
             SmartDashboard.putNumber(
                     "Limelight/Distancia medida m", distanciaMedida);
-            SmartDashboard.putNumber(
-                    "Limelight/Distancia corrigida m", distanciaCorrigida);
+            
         }
     }
 
@@ -70,11 +69,10 @@ public class LimelightSubsystem extends SubsystemBase {
         }
 
         double forwardDistance = tagPose[0]; // metros; positivo = tag à frente
-        double distanciaCorrigida = forwardDistance * (165.1 / 230);
         double lateralOffset = tagPose[1];   // metros; positivo = tag à direita
         double txDegrees = table.getEntry("txnc").getDouble(0.0);
 
-        double distanceError = distanciaCorrigida - desiredDistanceMeters;
+        double distanceError = forwardDistance - desiredDistanceMeters;
         double lateralError = lateralOffset; // alvo lateral: centro da tag alinhado ao robô
 
         double vx = Math.abs(distanceError) < DISTANCE_TOLERANCE_METERS
@@ -140,9 +138,9 @@ public class LimelightSubsystem extends SubsystemBase {
         }
 
         double distanciaMedida = tagPose[0];
-        double distanciaCorrigida = distanciaMedida * (165.1 / 230.0);
+       
 
-        double distanceError = distanciaCorrigida - desiredDistanceMeters;
+        double distanceError = distanciaMedida- desiredDistanceMeters;
 
         
 
