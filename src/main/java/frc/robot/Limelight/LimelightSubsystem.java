@@ -43,7 +43,7 @@ public class LimelightSubsystem extends SubsystemBase {
 
         if (targetVisible && tagPose.length >= 6) {
             double distanciaMedida = tagPose[0];
-            ;
+            
 
             SmartDashboard.putNumber(
                     "Limelight/Distancia medida m", distanciaMedida);
@@ -119,7 +119,7 @@ public class LimelightSubsystem extends SubsystemBase {
     double omega = Math.abs(txDegrees) < TX_TOLERANCE_DEGREES
             ? 0.0
             : MathUtil.clamp(
-                    -ROTATION_KP * txDegrees,
+                    ROTATION_KP * txDegrees,
                     -MAX_ROTATION_SPEED,
                     MAX_ROTATION_SPEED);
 
