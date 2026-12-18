@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.IOmodules;
 
 /** Hardware-independent inputs and outputs for one swerve module. */
 public interface SwerveModuleIO {
